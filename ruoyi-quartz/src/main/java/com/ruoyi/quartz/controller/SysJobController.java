@@ -83,6 +83,9 @@ public class SysJobController extends BaseController
     @GetMapping("/detail/{jobId}")
     public String detail(@PathVariable("jobId") Long jobId, ModelMap mmap)
     {
+		if(jobId > 1000){
+			System.out.println("随便打印点日志");
+		}
         mmap.put("name", "job");
         mmap.put("job", jobService.selectJobById(jobId));
         return prefix + "/detail";
